@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; Enquiry | IRON AND STEEL</title>
+  <meta name="description" content="Submit a customer or product enquiry to IRON AND STEEL for TMT bars, steel sheets, MS structurals, CR/HR/GI plates, colour-coated sheets, and steel coils across Tamil Nadu.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo/iron-and-steel-logo.svg">
+  <link rel="apple-touch-icon" href="assets/images/logo/iron-and-steel-logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Fixed Navigation -->
+  <nav class="navbar navbar-expand-lg fixed-top main-navbar" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/images/logo/iron-and-steel-logo.svg" alt="IRON AND STEEL Logo">
+        <div>
+          <span class="navbar-brand-text d-block">IRON AND STEEL</span>
+          <span class="navbar-brand-sub">Est. 2006 &bull; Tamil Nadu</span>
+        </div>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mb-3 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="gallery.html">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="contact.html">Contact Us</a>
+          </li>
+        </ul>
+        <div class="ms-lg-3">
+          <a href="#product-enquiry" class="btn btn-navy w-100 w-lg-auto">
+            <i class="bi bi-send-fill me-1"></i> Enquire Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Banner -->
+  <header class="page-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb" class="breadcrumb-dark mb-2">
+        <ol class="breadcrumb mb-0">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+        </ol>
+      </nav>
+      <h1 class="display-5 fw-bold mb-2">Contact &amp; Enquiry</h1>
+      <p class="lead text-light opacity-75 mb-0" style="max-width: 680px;">
+        Submit a general customer enquiry or a specific product requirement for supply across Tamil Nadu.
+      </p>
+    </div>
+  </header>
+
+  <!-- Enquiry Forms Section -->
+  <section class="section-padding bg-light-grey">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <!-- Customer Enquiry Form -->
+        <div class="col-lg-6 reveal" id="customer-enquiry">
+          <div class="enquiry-card h-100">
+            <span class="section-eyebrow">General Support</span>
+            <h2 class="h3 fw-bold text-navy mb-2">Customer Enquiry Form</h2>
+            <p class="text-steel small mb-4">
+              Reach out for trade partnerships, account enquiries, or general supply information.
+            </p>
+            <form class="js-enquiry-form needs-validation" data-feedback-target="customerFeedback" novalidate>
+              <div class="row g-3">
+                <div class="col-12">
+                  <label for="custName" class="form-label">Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="custName" name="name" placeholder="Enter your full name" required minlength="2">
+                  <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+                </div>
+                <div class="col-12">
+                  <label for="custEmail" class="form-label">Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="custEmail" name="email" placeholder="Enter your email address" required>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-12">
+                  <label for="custCompany" class="form-label">Company Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="custCompany" name="company" placeholder="Enter your company name" required minlength="2">
+                  <div class="invalid-feedback">Please enter your company name.</div>
+                </div>
+                <div class="col-12">
+                  <label for="custMessage" class="form-label">Message <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="custMessage" name="message" rows="5" placeholder="Tell us how we can assist your business..." required minlength="10"></textarea>
+                  <div class="invalid-feedback">Please enter a message (at least 10 characters).</div>
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-navy w-100 py-2">
+                    <i class="bi bi-chat-square-text me-2"></i>Send Customer Enquiry
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div id="customerFeedback" class="d-none"></div>
+          </div>
+        </div>
+
+        <!-- Product Enquiry Form -->
+        <div class="col-lg-6 reveal" id="product-enquiry">
+          <div class="enquiry-card h-100">
+            <span class="section-eyebrow">Request Quote</span>
+            <h2 class="h3 fw-bold text-navy mb-2">Product Enquiry Form</h2>
+            <p class="text-steel small mb-4">
+              Select the product and specify your required quantity and grade details.
+            </p>
+            <form class="js-enquiry-form needs-validation" data-feedback-target="productFeedback" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label for="prodName" class="form-label">Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="prodName" name="name" placeholder="Full name" required minlength="2">
+                  <div class="invalid-feedback">Please enter your name.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="prodEmail" class="form-label">Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="prodEmail" name="email" placeholder="Email address" required>
+                  <div class="invalid-feedback">Please enter a valid email address.</div>
+                </div>
+                <div class="col-12">
+                  <label for="prodCompany" class="form-label">Company Name <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="prodCompany" name="company" placeholder="Company or organisation name" required minlength="2">
+                  <div class="invalid-feedback">Please enter your company name.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="prodSelect" class="form-label">Product Interested In <span class="text-danger">*</span></label>
+                  <select class="form-select" id="prodSelect" name="product" required>
+                    <option value="">Choose product...</option>
+                    <option value="TMT Bars">TMT Bars</option>
+                    <option value="GP Sheets">GP Sheets</option>
+                    <option value="GC Sheets">GC Sheets</option>
+                    <option value="MS Angles">MS Angles</option>
+                    <option value="MS Channels">MS Channels</option>
+                    <option value="MS Plates">MS Plates</option>
+                    <option value="CR Plates">CR Plates</option>
+                    <option value="HR Plates">HR Plates</option>
+                    <option value="GI Products">GI Products</option>
+                    <option value="Colour-Coated Sheets">Colour-Coated Sheets</option>
+                    <option value="Steel Coils">Steel Coils</option>
+                  </select>
+                  <div class="invalid-feedback">Please select a product.</div>
+                </div>
+                <div class="col-sm-6">
+                  <label for="prodQuantity" class="form-label">Quantity <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="prodQuantity" name="quantity" placeholder="e.g., 15 Tons / 100 Nos" required>
+                  <div class="invalid-feedback">Please enter the required quantity.</div>
+                </div>
+                <div class="col-12">
+                  <label for="prodMessage" class="form-label">Message <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="prodMessage" name="message" rows="3" placeholder="Include dimensions, thickness, brand preference, or delivery region in Tamil Nadu..." required minlength="10"></textarea>
+                  <div class="invalid-feedback">Please enter requirement details (at least 10 characters).</div>
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-navy w-100 py-2">
+                    <i class="bi bi-send-check me-2"></i>Submit Product Enquiry
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div id="productFeedback" class="d-none"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Company Contact Information Placeholder (Ready for Official Details) -->
+      <div class="row mt-5 reveal">
+        <div class="col-12">
+          <div class="bg-white border rounded-4 p-4 p-md-5 shadow-sm">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-4">
+                <span class="section-eyebrow">Company Information</span>
+                <h2 class="h4 fw-bold text-navy mb-2">IRON AND STEEL</h2>
+                <p class="small text-steel mb-0">
+                  Established in 2006 &bull; Supplying iron, steel, hardware, and aluminium products across Tamil Nadu.
+                </p>
+              </div>
+              <div class="col-lg-8">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <div class="p-3 bg-light-grey rounded-3 border h-100">
+                      <i class="bi bi-building text-navy fs-4 mb-2 d-block"></i>
+                      <h3 class="h6 fw-bold text-navy mb-1">Office Address</h3>
+                      <p class="small text-steel mb-0">Official address details will be updated here.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="p-3 bg-light-grey rounded-3 border h-100">
+                      <i class="bi bi-envelope text-navy fs-4 mb-2 d-block"></i>
+                      <h3 class="h6 fw-bold text-navy mb-1">Business Email</h3>
+                      <p class="small text-steel mb-0">Official email contact will be updated here.</p>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="p-3 bg-light-grey rounded-3 border h-100">
+                      <i class="bi bi-truck text-navy fs-4 mb-2 d-block"></i>
+                      <h3 class="h6 fw-bold text-navy mb-1">Service Coverage</h3>
+                      <p class="small text-steel mb-0">Active supply and dispatch across Tamil Nadu.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="assets/images/logo/iron-and-steel-logo.svg" alt="IRON AND STEEL Logo" width="42" height="42">
+            <div>
+              <h2 class="h5 fw-bold text-white mb-0">IRON AND STEEL</h2>
+              <span class="small text-secondary">Established in 2006</span>
+            </div>
+          </div>
+          <p class="small mb-3">
+            Your trusted partner in iron, steel, hardware, and aluminium trading across Tamil Nadu.
+          </p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h3 class="footer-heading">Products</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#products">TMT Bars &amp; MS Products</a></li>
+            <li><a href="index.html#products">GP &amp; GC Sheets</a></li>
+            <li><a href="index.html#products">CR, HR &amp; GI Plates</a></li>
+            <li><a href="index.html#products">Colour Sheets &amp; Coils</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h3 class="footer-heading">Enquiry Support</h3>
+          <p class="small mb-2"><i class="bi bi-geo-alt me-1"></i> Supplying across Tamil Nadu</p>
+          <p class="small mb-0"><i class="bi bi-info-circle me-1"></i> Use the forms above for quick responses.</p>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+        <span>&copy; 2026 IRON AND STEEL. All rights reserved.</span>
+        <span>Established in 2006 &bull; Tamil Nadu</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/forms.js"></script>
+</body>
+</html>

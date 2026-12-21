@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 72" width="220" height="72" role="img" aria-label="SAIL">
+  <rect width="220" height="72" fill="none"/>
+  <g transform="translate(14, 12)">
+    <!-- Geometric Diamond/Steel Emblem -->
+    <polygon points="24,2 46,24 24,46 2,24" fill="none" stroke="#0B2241" stroke-width="3.5"/>
+    <polygon points="24,10 38,24 24,38 10,24" fill="#0B2241"/>
+    <line x1="2" y1="24" x2="46" y2="24" stroke="#FFFFFF" stroke-width="2.5"/>
+  </g>
+  <text x="74" y="42" font-family="'Barlow', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="3" fill="#0B2241">SAIL</text>
+  <text x="75" y="57" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="9.5" letter-spacing="1.2" fill="#475569">STEEL AUTHORITY</text>
+</svg>
