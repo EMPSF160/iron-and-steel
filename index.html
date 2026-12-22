@@ -32,20 +32,27 @@
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mb-3 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            <a class="nav-link active" aria-current="page" href="index.html" data-i18n="navHome">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="about.html">About Us</a>
+            <a class="nav-link" href="products.html">Products</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="gallery.html">Gallery</a>
+            <a class="nav-link" href="about.html" data-i18n="navAbout">About Us</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="contact.html">Contact Us</a>
+            <a class="nav-link" href="gallery.html" data-i18n="navGallery">Gallery</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html" data-i18n="navContact">Contact Us</a>
           </li>
         </ul>
-        <div class="ms-lg-3">
-          <a href="#enquiry" class="btn btn-navy w-100 w-lg-auto">
+        <div class="ms-lg-3 d-flex flex-wrap align-items-center gap-2">
+          <button type="button" id="langToggleBtn" class="lang-toggle-btn" title="Switch English / Tamil">தமிழ்</button>
+          <a href="calculator.html" class="btn btn-outline-navy btn-sm px-3 py-2">
+            <i class="bi bi-calculator me-1"></i> Calculator
+          </a>
+          <a href="#enquiry" class="btn btn-navy btn-sm px-3 py-2">
             <i class="bi bi-send-fill me-1"></i> Enquire Now
           </a>
         </div>
@@ -63,8 +70,8 @@
           <span class="section-eyebrow section-eyebrow-light">
             <i class="bi bi-shield-check"></i> Trusted Since 2006
           </span>
-          <h1 class="hero-title">Your Trusted Partner in Iron &amp; Steel.</h1>
-          <p class="hero-subtitle">
+          <h1 class="hero-title" data-i18n="heroTitle">Your Trusted Partner in Iron &amp; Steel.</h1>
+          <p class="hero-subtitle" data-i18n="heroSub">
             Quality Steel Products. Trusted Brands. Reliable Supply Across Tamil Nadu.
           </p>
           <div class="d-flex flex-wrap gap-3">
@@ -80,35 +87,41 @@
     </div>
   </header>
 
-  <!-- Quick Weight Estimator & Indicative Price Ticker -->
-  <section class="weight-estimator-bar" aria-label="Quick steel weight estimator">
+  <!-- Advanced Steel Weight Calculator & Indicative Price Ticker -->
+  <section class="weight-estimator-bar" aria-label="Advanced steel weight calculator">
     <div class="container">
-      <form id="weightEstimatorForm" class="row g-2 g-lg-3 align-items-end">
+      <form id="weightEstimatorForm" class="row g-2 g-lg-2 align-items-end">
         <div class="col-12 col-lg-2 d-flex align-items-center mb-1 mb-lg-0">
           <div class="estimator-badge">
             <i class="bi bi-lightning-charge-fill"></i>
-            <span>Quick Weight<br class="d-none d-lg-inline"> Estimator</span>
+            <span>Steel Weight<br class="d-none d-lg-inline"> Calculator</span>
           </div>
         </div>
-        <div class="col-12 col-sm-6 col-lg-3">
+        <div class="col-12 col-sm-6 col-lg-2">
           <label for="estProduct" class="estimator-label">Product Type</label>
           <select id="estProduct" class="form-select estimator-select">
-            <option value="HR Sheets">HR Sheets</option>
-            <option value="CR Sheets">CR Sheets</option>
-            <option value="GP Sheets">GP Sheets</option>
-            <option value="GC Sheets">GC Sheets</option>
-            <option value="MS Plates">MS Plates</option>
-            <option value="Colour-Coated Sheets">Colour-Coated Sheets</option>
-            <option value="TMT Bars">TMT Bars (mm dia)</option>
+            <option value="MS Plate / Sheet">MS Plate / HR / CR / GP</option>
+            <option value="TMT Bars">TMT Bars</option>
+            <option value="Steel Coils">Steel Coils</option>
+            <option value="MS Angles / Channels">MS Angles / Channels</option>
+            <option value="Steel Pipes">Steel / GI Pipes</option>
           </select>
         </div>
         <div class="col-6 col-sm-3 col-lg-2">
-          <label for="estThickness" class="estimator-label">Thickness / Dia (mm)</label>
-          <input type="number" step="0.1" min="0.1" id="estThickness" class="form-control estimator-input" placeholder="e.g. 1.2">
+          <label for="estDim1" id="estDim1Label" class="estimator-label">Thickness (mm)</label>
+          <input type="number" step="0.1" min="0.1" id="estDim1" class="form-control estimator-input" placeholder="e.g. 1.2">
         </div>
-        <div class="col-6 col-sm-3 col-lg-2">
-          <label for="estQuantity" class="estimator-label">Quantity (pieces)</label>
-          <input type="number" min="1" id="estQuantity" class="form-control estimator-input" placeholder="e.g. 10">
+        <div class="col-6 col-sm-3 col-lg-1" id="estDim2Wrap">
+          <label for="estDim2" id="estDim2Label" class="estimator-label">Width (mm)</label>
+          <input type="number" step="0.1" min="0.1" id="estDim2" class="form-control estimator-input" value="1250">
+        </div>
+        <div class="col-6 col-sm-3 col-lg-1" id="estDim3Wrap">
+          <label for="estDim3" id="estDim3Label" class="estimator-label">Length (mm)</label>
+          <input type="number" step="0.1" min="0.1" id="estDim3" class="form-control estimator-input" value="2500">
+        </div>
+        <div class="col-6 col-sm-3 col-lg-1">
+          <label for="estQuantity" class="estimator-label">Qty (pcs)</label>
+          <input type="number" min="1" id="estQuantity" class="form-control estimator-input" placeholder="10">
         </div>
         <div class="col-12 col-lg-3 d-flex gap-2">
           <button type="submit" class="btn btn-estimator-calc flex-grow-1">Calculate</button>
@@ -244,7 +257,7 @@
     <div class="container">
       <div class="text-center mx-auto mb-5 reveal" style="max-width: 720px;">
         <span class="section-eyebrow">Our Product Catalogue</span>
-        <h2 class="section-title">Comprehensive Iron &amp; Steel Products</h2>
+        <h2 class="section-title" data-i18n="productsTitle">Comprehensive Iron &amp; Steel Products</h2>
         <p class="section-subtitle mx-auto">
           Explore our complete range of structural, flat, coated, and reinforcement steel products available for bulk and project requirements.
         </p>
@@ -346,10 +359,10 @@
         </div>
         <div class="row g-4">
           <div class="col-12">
-            <article class="product-card">
+            <article class="product-card product-card-horizontal" data-product-name="TMT Bars">
               <div class="row g-0 align-items-stretch h-100">
-                <div class="col-md-5 col-lg-5">
-                  <div class="product-img-wrap h-100" style="min-height: 260px;">
+                <div class="col-md-5 col-lg-5 overflow-hidden">
+                  <div class="product-img-wrap">
                     <img src="assets/images/products/tmt-bars.jpg" alt="Ribbed TMT reinforcement steel bars" loading="lazy">
                     <span class="product-badge">TMT Bars</span>
                   </div>
@@ -364,10 +377,13 @@
                       <li class="col"><i class="bi bi-check2-circle"></i> High ductility &amp; earthquake resistance</li>
                       <li class="col"><i class="bi bi-check2-circle"></i> Bulk &amp; project-scale supply across TN</li>
                     </ul>
-                    <div>
+                    <div class="d-flex flex-wrap gap-2">
                       <a href="contact.html?product=TMT%20Bars#product-enquiry" class="btn btn-navy px-4">
                         Enquire Now <i class="bi bi-arrow-right ms-1"></i>
                       </a>
+                      <button type="button" class="btn btn-outline-navy js-view-specs" data-product="TMT Bars">
+                        <i class="bi bi-file-earmark-text me-1"></i> Specs &amp; Stock
+                      </button>
                     </div>
                   </div>
                 </div>
@@ -385,7 +401,7 @@
         </div>
         <div class="row g-4">
           <div class="col-md-6 col-lg-6">
-            <article class="product-card">
+            <article class="product-card" data-product-name="GP Sheets">
               <div class="product-img-wrap">
                 <img src="assets/images/products/gp-sheets.jpg" alt="Galvanised plain GP steel sheets" loading="lazy">
                 <span class="product-badge">Steel Sheets</span>
@@ -397,14 +413,15 @@
                   <li><i class="bi bi-check2-circle"></i> Consistent zinc coating thickness</li>
                   <li><i class="bi bi-check2-circle"></i> Suitable for HVAC, panels &amp; enclosures</li>
                 </ul>
-                <a href="contact.html?product=GP%20Sheets#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=GP%20Sheets#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="GP Sheets" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-6">
-            <article class="product-card">
+            <article class="product-card" data-product-name="GC Sheets">
               <div class="product-img-wrap">
                 <img src="assets/images/products/gc-sheets.jpg" alt="Corrugated galvanised GC roofing sheets" loading="lazy">
                 <span class="product-badge">Steel Sheets</span>
@@ -416,9 +433,10 @@
                   <li><i class="bi bi-check2-circle"></i> High load-bearing corrugation profile</li>
                   <li><i class="bi bi-check2-circle"></i> Long-lasting rust &amp; weather protection</li>
                 </ul>
-                <a href="contact.html?product=GC%20Sheets#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=GC%20Sheets#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="GC Sheets" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
@@ -433,7 +451,7 @@
         </div>
         <div class="row g-4">
           <div class="col-md-6 col-lg-4">
-            <article class="product-card">
+            <article class="product-card" data-product-name="MS Angles">
               <div class="product-img-wrap">
                 <img src="assets/images/products/ms-angles.jpg" alt="L-shaped mild steel MS angles" loading="lazy">
                 <span class="product-badge">MS Products</span>
@@ -445,14 +463,15 @@
                   <li><i class="bi bi-check2-circle"></i> Equal &amp; unequal leg dimensions</li>
                   <li><i class="bi bi-check2-circle"></i> Clean edges and reliable structural strength</li>
                 </ul>
-                <a href="contact.html?product=MS%20Angles#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=MS%20Angles#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="MS Angles" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-4">
-            <article class="product-card">
+            <article class="product-card" data-product-name="MS Channels">
               <div class="product-img-wrap">
                 <img src="assets/images/products/ms-channels.jpg" alt="U-shaped mild steel MS channels" loading="lazy">
                 <span class="product-badge">MS Products</span>
@@ -464,14 +483,15 @@
                   <li><i class="bi bi-check2-circle"></i> Standard ISMC section sizes</li>
                   <li><i class="bi bi-check2-circle"></i> High bending &amp; load-carrying capacity</li>
                 </ul>
-                <a href="contact.html?product=MS%20Channels#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=MS%20Channels#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="MS Channels" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-4">
-            <article class="product-card">
+            <article class="product-card" data-product-name="MS Plates">
               <div class="product-img-wrap">
                 <img src="assets/images/products/ms-plates.jpg" alt="Flat mild steel MS plates" loading="lazy">
                 <span class="product-badge">MS Products</span>
@@ -483,9 +503,10 @@
                   <li><i class="bi bi-check2-circle"></i> Wide thickness &amp; width range</li>
                   <li><i class="bi bi-check2-circle"></i> Core specialisation for industrial buyers</li>
                 </ul>
-                <a href="contact.html?product=MS%20Plates#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=MS%20Plates#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="MS Plates" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
@@ -500,7 +521,7 @@
         </div>
         <div class="row g-4">
           <div class="col-md-6 col-lg-4">
-            <article class="product-card">
+            <article class="product-card" data-product-name="CR Plates">
               <div class="product-img-wrap">
                 <img src="assets/images/products/cr-plates.jpg" alt="Cold-rolled CR steel plates and sheets" loading="lazy">
                 <span class="product-badge">CR Plates</span>
@@ -512,14 +533,15 @@
                   <li><i class="bi bi-check2-circle"></i> Superior surface finish &amp; flatness</li>
                   <li><i class="bi bi-check2-circle"></i> Accurate gauge consistency</li>
                 </ul>
-                <a href="contact.html?product=CR%20Plates#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=CR%20Plates#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="CR Plates" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-4">
-            <article class="product-card">
+            <article class="product-card" data-product-name="HR Plates">
               <div class="product-img-wrap">
                 <img src="assets/images/products/hr-plates.jpg" alt="Hot-rolled HR steel plates" loading="lazy">
                 <span class="product-badge">HR Plates</span>
@@ -531,14 +553,15 @@
                   <li><i class="bi bi-check2-circle"></i> High tensile strength &amp; durability</li>
                   <li><i class="bi bi-check2-circle"></i> Available in standard &amp; heavy thicknesses</li>
                 </ul>
-                <a href="contact.html?product=HR%20Plates#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=HR%20Plates#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="HR Plates" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-4">
-            <article class="product-card">
+            <article class="product-card" data-product-name="GI Products">
               <div class="product-img-wrap">
                 <img src="assets/images/products/gi-products.jpg" alt="Galvanised iron GI steel products" loading="lazy">
                 <span class="product-badge">GI Products</span>
@@ -550,9 +573,10 @@
                   <li><i class="bi bi-check2-circle"></i> Protective hot-dip zinc coating</li>
                   <li><i class="bi bi-check2-circle"></i> Low maintenance in humid environments</li>
                 </ul>
-                <a href="contact.html?product=GI%20Products#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=GI%20Products#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="GI Products" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
@@ -567,7 +591,7 @@
         </div>
         <div class="row g-4">
           <div class="col-md-6 col-lg-6">
-            <article class="product-card">
+            <article class="product-card" data-product-name="Colour-Coated Sheets">
               <div class="product-img-wrap">
                 <img src="assets/images/products/colour-coated-sheets.jpg" alt="Multiple colour-coated roofing steel sheets" loading="lazy">
                 <span class="product-badge">Colour-Coated Sheets</span>
@@ -580,14 +604,15 @@
                   <li><i class="bi bi-check2-circle"></i> UV-resistant, weatherproof exterior coating</li>
                   <li><i class="bi bi-check2-circle"></i> Lightweight with high structural rigidity</li>
                 </ul>
-                <a href="contact.html?product=Colour-Coated%20Sheets#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=Colour-Coated%20Sheets#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="Colour-Coated Sheets" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
           </div>
           <div class="col-md-6 col-lg-6">
-            <article class="product-card">
+            <article class="product-card" data-product-name="Steel Coils">
               <div class="product-img-wrap">
                 <img src="assets/images/11_Steel_Coils.jpg" alt="Industrial steel coils in warehouse" class="coil-img-crop" loading="lazy">
                 <span class="product-badge">Steel Coils</span>
@@ -600,11 +625,163 @@
                   <li><i class="bi bi-check2-circle"></i> Customisable widths &amp; thickness specifications</li>
                   <li><i class="bi bi-check2-circle"></i> Bulk supply for roll-forming &amp; stamping units</li>
                 </ul>
-                <a href="contact.html?product=Steel%20Coils#product-enquiry" class="btn btn-navy w-100 mt-auto">
-                  Enquire Now <i class="bi bi-arrow-right ms-1"></i>
-                </a>
+                <div class="d-flex gap-2 mt-auto">
+                  <a href="contact.html?product=Steel%20Coils#product-enquiry" class="btn btn-navy flex-grow-1">Enquire Now <i class="bi bi-arrow-right ms-1"></i></a>
+                  <button type="button" class="btn btn-outline-navy js-view-specs" data-product="Steel Coils" title="Technical Specifications"><i class="bi bi-sliders"></i></button>
+                </div>
               </div>
             </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Steel Tools: Instant Quotation, Product Comparison & Order Tracking -->
+  <section id="smart-tools" class="section-padding bg-white">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 reveal" style="max-width: 740px;">
+        <span class="section-eyebrow">Smart Customer Tools</span>
+        <h2 class="section-title" data-i18n="toolsTitle">Instant Quotation, Comparison &amp; Order Tracking</h2>
+        <p class="section-subtitle mx-auto">
+          Estimate project costs with GST, compare steel grades side-by-side, or track your dispatch status online.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- 2. Instant Price Quotation -->
+        <div class="col-lg-6 reveal">
+          <div class="enquiry-card h-100">
+            <span class="section-eyebrow">Instant Estimate</span>
+            <h3 class="h4 fw-bold text-navy mb-2">Instant Price Quotation</h3>
+            <p class="small text-steel mb-3">Select product, quantity, and estimated freight to calculate GST and download a PDF estimate.</p>
+            <form id="instantQuoteForm" class="row g-3">
+              <div class="col-sm-6">
+                <label for="iqProduct" class="form-label">Product</label>
+                <select id="iqProduct" class="form-select">
+                  <option value="TMT Bars">TMT Bars</option>
+                  <option value="GP Sheets">GP Sheets</option>
+                  <option value="GC Sheets">GC Sheets</option>
+                  <option value="MS Angles">MS Angles</option>
+                  <option value="MS Channels">MS Channels</option>
+                  <option value="MS Plates">MS Plates</option>
+                  <option value="CR Plates">CR Plates</option>
+                  <option value="HR Plates">HR Plates</option>
+                  <option value="GI Products">GI Products</option>
+                  <option value="Colour-Coated Sheets">Colour-Coated Sheets</option>
+                  <option value="Steel Coils">Steel Coils</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="iqUnit" class="form-label">Unit</label>
+                <select id="iqUnit" class="form-select">
+                  <option value="ton">Metric Tons (ton)</option>
+                  <option value="kg">Kilograms (kg)</option>
+                  <option value="piece">Pieces (est. 25 kg avg)</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="iqQty" class="form-label">Quantity</label>
+                <input type="number" step="0.1" min="0.1" id="iqQty" class="form-control" placeholder="e.g. 5" required>
+              </div>
+              <div class="col-sm-6">
+                <label for="iqTransport" class="form-label">Est. Transport (INR)</label>
+                <input type="number" min="0" id="iqTransport" class="form-control" value="2500">
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-navy flex-grow-1">
+                  <i class="bi bi-calculator me-1"></i> Generate Estimate
+                </button>
+                <button type="button" id="iqDownloadPdfBtn" class="btn btn-outline-navy" disabled>
+                  <i class="bi bi-file-earmark-pdf me-1"></i> Download PDF
+                </button>
+              </div>
+            </form>
+            <div id="iqResultBox" class="mt-3 p-3 bg-light-grey rounded-3 border d-none">
+              <div class="small text-steel mb-2" id="iqSummaryText"></div>
+              <div class="d-flex justify-content-between small mb-1"><span>Material Value:</span><strong id="iqBaseVal"></strong></div>
+              <div class="d-flex justify-content-between small mb-1"><span>GST (18%):</span><strong id="iqGstVal"></strong></div>
+              <div class="d-flex justify-content-between small mb-2"><span>Transportation:</span><strong id="iqTransVal"></strong></div>
+              <div class="d-flex justify-content-between border-top pt-2 fw-bold text-navy"><span>Total Estimated Cost:</span><span id="iqTotalVal"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- A. Compare Products -->
+        <div class="col-lg-6 reveal">
+          <div class="enquiry-card h-100">
+            <span class="section-eyebrow">Side-by-Side</span>
+            <h3 class="h4 fw-bold text-navy mb-2">Compare Steel Products</h3>
+            <p class="small text-steel mb-3">Compare material grade, thickness, standard dimensions, stock status, and indicative rates.</p>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <select id="compareProdA" class="form-select form-select-sm" aria-label="First product to compare">
+                  <option value="MS Plates" selected>MS Plates</option>
+                  <option value="HR Plates">HR Plates</option>
+                  <option value="CR Plates">CR Plates</option>
+                  <option value="GP Sheets">GP Sheets</option>
+                  <option value="GC Sheets">GC Sheets</option>
+                  <option value="TMT Bars">TMT Bars</option>
+                  <option value="MS Angles">MS Angles</option>
+                  <option value="MS Channels">MS Channels</option>
+                  <option value="GI Products">GI Products</option>
+                  <option value="Colour-Coated Sheets">Colour-Coated Sheets</option>
+                  <option value="Steel Coils">Steel Coils</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <select id="compareProdB" class="form-select form-select-sm" aria-label="Second product to compare">
+                  <option value="MS Plates">MS Plates</option>
+                  <option value="HR Plates" selected>HR Plates</option>
+                  <option value="CR Plates">CR Plates</option>
+                  <option value="GP Sheets">GP Sheets</option>
+                  <option value="GC Sheets">GC Sheets</option>
+                  <option value="TMT Bars">TMT Bars</option>
+                  <option value="MS Angles">MS Angles</option>
+                  <option value="MS Channels">MS Channels</option>
+                  <option value="GI Products">GI Products</option>
+                  <option value="Colour-Coated Sheets">Colour-Coated Sheets</option>
+                  <option value="Steel Coils">Steel Coils</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-sm table-bordered align-middle mb-0 small">
+                <tbody id="compareTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Order Tracking System -->
+        <div class="col-12 reveal">
+          <div class="enquiry-card">
+            <div class="row align-items-center g-3">
+              <div class="col-lg-5">
+                <span class="section-eyebrow">Dispatch Status</span>
+                <h3 class="h4 fw-bold text-navy mb-1">Order Tracking System</h3>
+                <p class="small text-steel mb-2">Track your order across confirmation, processing, dispatch, and delivery across Tamil Nadu.</p>
+                <div class="small text-steel">
+                  Sample IDs:
+                  <button type="button" class="btn btn-link btn-sm p-0 me-2 js-sample-order">IS-2026-1042</button>
+                  <button type="button" class="btn btn-link btn-sm p-0 me-2 js-sample-order">IS-2026-1088</button>
+                  <button type="button" class="btn btn-link btn-sm p-0 js-sample-order">IS-2026-1015</button>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <form id="orderTrackForm" class="d-flex flex-wrap gap-2">
+                  <input type="text" id="orderTrackInput" class="form-control flex-grow-1" placeholder="Enter Order ID (e.g. IS-2026-1042)" required>
+                  <button type="submit" class="btn btn-navy px-4">Track Order</button>
+                </form>
+                <div class="form-check mt-2">
+                  <input class="form-check-input" type="checkbox" id="waNotifyCheck" checked>
+                  <label class="form-check-label small text-steel" for="waNotifyCheck">
+                    Enable WhatsApp status notifications for dispatch &amp; delivery updates
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div id="orderTrackResult" class="d-none"></div>
           </div>
         </div>
       </div>
@@ -734,6 +911,113 @@
             <i class="bi bi-truck-flatbed fs-3 mb-2 d-block text-info"></i>
             <h3 class="h5 fw-bold">Southern Tamil Nadu</h3>
             <p class="small text-light opacity-75 mb-0">Consistent bulk and retail-grade steel supply serving southern commercial and industrial buyers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries We Serve & Download Catalogue -->
+  <section class="section-padding bg-white">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 reveal" style="max-width: 680px;">
+        <span class="section-eyebrow">Sectors &amp; Applications</span>
+        <h2 class="section-title">Industries We Serve</h2>
+        <p class="section-subtitle mx-auto">
+          Supplying specification-grade iron and steel materials tailored to diverse industrial and construction verticals.
+        </p>
+      </div>
+      <div class="row g-4 mb-5 reveal">
+        <div class="col-sm-6 col-lg-3">
+          <div class="feature-box">
+            <div class="feature-icon-circle"><i class="bi bi-building"></i></div>
+            <h3 class="h5 fw-bold text-navy">Construction</h3>
+            <p class="small text-steel mb-0">TMT reinforcement bars, binding wire, and structural sections for residential and commercial projects.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feature-box">
+            <div class="feature-icon-circle"><i class="bi bi-gear-fill"></i></div>
+            <h3 class="h5 fw-bold text-navy">Manufacturing</h3>
+            <p class="small text-steel mb-0">CR plates, HR plates, and steel coils for machinery, enclosures, and component production.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feature-box">
+            <div class="feature-icon-circle"><i class="bi bi-tools"></i></div>
+            <h3 class="h5 fw-bold text-navy">Fabrication</h3>
+            <p class="small text-steel mb-0">MS angles, channels, plates, and GP/GI sheets for trusses, sheds, gates, and industrial frames.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="feature-box">
+            <div class="feature-icon-circle"><i class="bi bi-diagram-3-fill"></i></div>
+            <h3 class="h5 fw-bold text-navy">Infrastructure</h3>
+            <p class="small text-steel mb-0">Heavy-duty structural steel, roofing sheets, and bulk supply for warehouses and civil works.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Download Product Catalogue Banner -->
+      <div class="bg-navy-gradient text-white rounded-4 p-4 p-lg-5 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 reveal">
+        <div>
+          <span class="section-eyebrow section-eyebrow-light">Complete Reference</span>
+          <h3 class="h3 fw-bold mb-1">Download Steel Product Catalogue (PDF)</h3>
+          <p class="text-light opacity-75 mb-0">Get a printable overview of all grades, standard dimensions, thicknesses, and stock availability.</p>
+        </div>
+        <button type="button" id="downloadCatalogueBtn" class="btn btn-light-steel flex-shrink-0">
+          <i class="bi bi-file-earmark-arrow-down me-2"></i>Download Catalogue PDF
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frequently Asked Questions -->
+  <section class="section-padding bg-light-grey">
+    <div class="container">
+      <div class="text-center mx-auto mb-5 reveal" style="max-width: 680px;">
+        <span class="section-eyebrow">Common Questions</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+      <div class="row justify-content-center reveal">
+        <div class="col-lg-9">
+          <div class="accordion shadow-sm" id="steelFaqAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button fw-semibold text-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">
+                  Which steel brands and plate grades do you supply?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#steelFaqAccordion">
+                <div class="accordion-body small text-steel">
+                  We supply confirmed brands including <strong>Nezone</strong>, <strong>SAIL</strong>, and trusted primary/secondary mills. We specialise in C.R., H.R., G.I., and M.S. plates alongside TMT bars, GP/GC sheets, colour-coated roofing sheets, and steel coils.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold text-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  Do you supply across all districts of Tamil Nadu?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#steelFaqAccordion">
+                <div class="accordion-body small text-steel">
+                  Yes, we coordinate bulk and project-scale deliveries across Northern, Western, Central, and Southern Tamil Nadu.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold text-navy" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  Can I submit a bulk BOQ or Excel/PDF requirement list for quotation?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#steelFaqAccordion">
+                <div class="accordion-body small text-steel">
+                  Yes! Visit our <a href="contact.html#product-enquiry" class="fw-semibold text-navy">Product Enquiry Form</a> to attach your Excel, CSV, or PDF requirement list, or use the Instant Price Quotation tool above for quick estimates.
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -960,8 +1244,40 @@
     </div>
   </div>
 
+  <!-- Product Specifications Modal -->
+  <div class="modal fade" id="productSpecsModal" tabindex="-1" aria-labelledby="specModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg overflow-hidden">
+        <div class="modal-header bg-navy text-white">
+          <div>
+            <span class="badge mb-1" id="specStockBadge">In Stock</span>
+            <h3 class="modal-title h5 fw-bold mb-0" id="specModalTitle">Product Specifications</h3>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <table class="table table-sm table-bordered mb-3 small">
+            <tbody>
+              <tr><th class="text-navy" style="width: 38%;">Available Dimensions</th><td id="specDimensions"></td></tr>
+              <tr><th class="text-navy">Thickness / Dia</th><td id="specThickness"></td></tr>
+              <tr><th class="text-navy">Material Grade</th><td id="specGrade"></td></tr>
+              <tr><th class="text-navy">Weight per Piece/Unit</th><td id="specWeight"></td></tr>
+              <tr><th class="text-navy">Manufacturer</th><td id="specManufacturer"></td></tr>
+            </tbody>
+          </table>
+          <p class="small text-steel mb-0" id="specNotes"></p>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-outline-navy btn-sm" data-bs-dismiss="modal">Close</button>
+          <a href="contact.html" id="specEnquireBtn" class="btn btn-navy btn-sm">Enquire for This Product</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/forms.js"></script>
+  <script src="assets/js/features.js"></script>
 </body>
 </html>

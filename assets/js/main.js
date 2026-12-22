@@ -53,8 +53,26 @@ function initBackToTop() {
   });
 }
 
-/* Subtle scroll reveal using IntersectionObserver */
+/* Subtle scroll reveal using IntersectionObserver with staggered card delays */
 function initScrollReveal() {
+  const autoTargets = document.querySelectorAll(
+    '.highlight-card, .quick-tile-card, .product-card, .brand-card, .feature-box, .network-card, #galleryGrid .gallery-card'
+  );
+
+  autoTargets.forEach((el) => {
+    if (!el.classList.contains('reveal')) {
+      el.classList.add('reveal');
+    }
+    const col = el.closest('[class*="col-"]');
+    if (col && col.parentElement) {
+      const siblings = Array.from(col.parentElement.children);
+      const idx = siblings.indexOf(col);
+      if (idx > 0) {
+        el.style.setProperty('--reveal-delay', `${Math.min(idx * 75, 360)}ms`);
+      }
+    }
+  });
+
   const elements = document.querySelectorAll('.reveal');
   if (!elements.length) return;
 
@@ -72,7 +90,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
   );
 
   elements.forEach((el) => observer.observe(el));

@@ -31,21 +31,17 @@
       </button>
       <div class="collapse navbar-collapse" id="mainNav">
         <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1 mb-3 mb-lg-0">
-          <li class="nav-item">
-            <a class="nav-link" href="index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="about.html">About Us</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="gallery.html">Gallery</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="contact.html">Contact Us</a>
-          </li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact Us</a></li>
         </ul>
-        <div class="ms-lg-3">
-          <a href="#product-enquiry" class="btn btn-navy w-100 w-lg-auto">
+        <div class="ms-lg-3 d-flex flex-wrap align-items-center gap-2">
+          <a href="calculator.html" class="btn btn-outline-navy btn-sm px-3 py-2">
+            <i class="bi bi-calculator me-1"></i> Weight Calculator
+          </a>
+          <a href="#product-enquiry" class="btn btn-navy btn-sm px-3 py-2">
             <i class="bi bi-send-fill me-1"></i> Enquire Now
           </a>
         </div>
@@ -163,6 +159,11 @@
                   <div class="invalid-feedback">Please enter the required quantity.</div>
                 </div>
                 <div class="col-12">
+                  <label for="prodBulkFile" class="form-label">Bulk Requirement List (Optional: Excel, CSV, or PDF)</label>
+                  <input type="file" class="form-control" id="prodBulkFile" name="bulkFile" accept=".xlsx,.xls,.csv,.pdf">
+                  <div class="form-text">Upload your BOQ or material list for bulk order quotations.</div>
+                </div>
+                <div class="col-12">
                   <label for="prodMessage" class="form-label">Message <span class="text-danger">*</span></label>
                   <textarea class="form-control" id="prodMessage" name="message" rows="3" placeholder="Include dimensions, thickness, brand preference, or delivery region in Tamil Nadu..." required minlength="10"></textarea>
                   <div class="invalid-feedback">Please enter requirement details (at least 10 characters).</div>
@@ -214,6 +215,33 @@
                       <p class="small text-steel mb-0">Active supply and dispatch across Tamil Nadu.</p>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Links & Tamil Nadu Supply Map -->
+            <hr class="my-4">
+            <div class="row g-4 align-items-center">
+              <div class="col-lg-5">
+                <span class="section-eyebrow">Connect Online</span>
+                <h3 class="h5 fw-bold text-navy mb-2">Social Channels &amp; Direct Support</h3>
+                <p class="small text-steel mb-3">Follow our updates, request bulk quotations, or connect with our team through your preferred channel.</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="#customer-enquiry" class="social-connect-btn"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                  <a href="#customer-enquiry" class="social-connect-btn"><i class="bi bi-facebook"></i> Facebook</a>
+                  <a href="#customer-enquiry" class="social-connect-btn"><i class="bi bi-instagram"></i> Instagram</a>
+                  <a href="#customer-enquiry" class="social-connect-btn"><i class="bi bi-youtube"></i> YouTube</a>
+                  <a href="#product-enquiry" class="social-connect-btn"><i class="bi bi-whatsapp"></i> WhatsApp Support</a>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="map-embed-wrap shadow-sm">
+                  <iframe
+                    title="Tamil Nadu Supply Coverage Map"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=76.2%2C8.0%2C80.4%2C13.5&amp;layer=mapnik"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                  </iframe>
                 </div>
               </div>
             </div>
@@ -278,5 +306,6 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/forms.js"></script>
+  <script src="assets/js/features.js"></script>
 </body>
 </html>
